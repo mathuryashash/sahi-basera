@@ -1,0 +1,338 @@
+[
+ {
+  "en": "Kashmere Gate",
+  "hi": [
+   "कश्मीरी गेट"
+  ],
+  "query": "Kashmere Gate, Delhi, India"
+ },
+ {
+  "en": "Old Delhi Railway Station",
+  "hi": [
+   "पुरानी दिल्ली रेलवे स्टेशन",
+   "पुरानी दिल्ली स्टेशन"
+  ],
+  "query": "Old Delhi Railway Station, Delhi, India"
+ },
+ {
+  "en": "New Delhi Railway Station",
+  "hi": [
+   "नई दिल्ली रेलवे स्टेशन",
+   "नई दिल्ली स्टेशन"
+  ],
+  "query": "New Delhi Railway Station, Delhi, India"
+ },
+ {
+  "en": "Connaught Place",
+  "hi": [
+   "कनॉट प्लेस",
+   "कनाट प्लेस"
+  ],
+  "query": "Connaught Place, New Delhi, India"
+ },
+ {
+  "en": "Chandni Chowk",
+  "hi": [
+   "चांदनी चौक",
+   "चाँदनी चौक"
+  ],
+  "query": "Chandni Chowk, Delhi, India"
+ },
+ {
+  "en": "Red Fort",
+  "hi": [
+   "लाल किला"
+  ],
+  "query": "Red Fort, Delhi, India"
+ },
+ {
+  "en": "Jama Masjid",
+  "hi": [
+   "जामा मस्जिद"
+  ],
+  "query": "Jama Masjid, Delhi, India"
+ },
+ {
+  "en": "Sarai Kale Khan",
+  "hi": [
+   "सराय काले खां",
+   "सराय काले खान"
+  ],
+  "query": "Sarai Kale Khan, Delhi, India"
+ },
+ {
+  "en": "Nizamuddin",
+  "hi": [
+   "निज़ामुद्दीन",
+   "निजामुद्दीन"
+  ],
+  "query": "Nizamuddin, Delhi, India"
+ },
+ {
+  "en": "Lajpat Nagar",
+  "hi": [
+   "लाजपत नगर"
+  ],
+  "query": "Lajpat Nagar, Delhi, India"
+ },
+ {
+  "en": "AIIMS",
+  "hi": [
+   "एम्स"
+  ],
+  "query": "AIIMS, Ansari Nagar, New Delhi, India"
+ },
+ {
+  "en": "Saket",
+  "hi": [
+   "साकेत"
+  ],
+  "query": "Saket, New Delhi, India"
+ },
+ {
+  "en": "Hauz Khas",
+  "hi": [
+   "हौज़ खास",
+   "हौज खास"
+  ],
+  "query": "Hauz Khas, New Delhi, India"
+ },
+ {
+  "en": "Karol Bagh",
+  "hi": [
+   "करोल बाग"
+  ],
+  "query": "Karol Bagh, New Delhi, India"
+ },
+ {
+  "en": "Rajouri Garden",
+  "hi": [
+   "राजौरी गार्डन"
+  ],
+  "query": "Rajouri Garden, New Delhi, India"
+ },
+ {
+  "en": "Dwarka",
+  "hi": [
+   "द्वारका"
+  ],
+  "query": "Dwarka Sector 10 Metro Station, Delhi, India"
+ },
+ {
+  "en": "Rohini",
+  "hi": [
+   "रोहिणी"
+  ],
+  "query": "Rohini, Delhi, India"
+ },
+ {
+  "en": "Pitampura",
+  "hi": [
+   "पीतमपुरा"
+  ],
+  "query": "Pitampura, Delhi, India"
+ },
+ {
+  "en": "Janakpuri",
+  "hi": [
+   "जनकपुरी"
+  ],
+  "query": "Janakpuri, New Delhi, India"
+ },
+ {
+  "en": "Laxmi Nagar",
+  "hi": [
+   "लक्ष्मी नगर"
+  ],
+  "query": "Laxmi Nagar, Delhi, India"
+ },
+ {
+  "en": "Anand Vihar",
+  "hi": [
+   "आनंद विहार",
+   "आनन्द विहार"
+  ],
+  "query": "Anand Vihar, Delhi, India"
+ },
+ {
+  "en": "Shahdara",
+  "hi": [
+   "शाहदरा"
+  ],
+  "query": "Shahdara, Delhi, India"
+ },
+ {
+  "en": "Seelampur",
+  "hi": [
+   "सीलमपुर"
+  ],
+  "query": "Seelampur, Delhi, India"
+ },
+ {
+  "en": "Mayur Vihar",
+  "hi": [
+   "मयूर विहार"
+  ],
+  "query": "Mayur Vihar, Delhi, India"
+ },
+ {
+  "en": "Okhla",
+  "hi": [
+   "ओखला"
+  ],
+  "query": "Okhla, New Delhi, India"
+ },
+ {
+  "en": "Kalkaji",
+  "hi": [
+   "कालकाजी"
+  ],
+  "query": "Kalkaji, New Delhi, India"
+ },
+ {
+  "en": "Nehru Place",
+  "hi": [
+   "नेहरू प्लेस"
+  ],
+  "query": "Nehru Place, New Delhi, India"
+ },
+ {
+  "en": "Munirka",
+  "hi": [
+   "मुनिरका"
+  ],
+  "query": "Munirka, New Delhi, India"
+ },
+ {
+  "en": "Vasant Kunj",
+  "hi": [
+   "वसंत कुंज"
+  ],
+  "query": "Vasant Kunj, New Delhi, India"
+ },
+ {
+  "en": "Yamuna Bazar",
+  "hi": [
+   "यमुना बाज़ार",
+   "यमुना बाजार"
+  ],
+  "query": "Yamuna Bazar, Delhi, India"
+ },
+ {
+  "en": "Majnu ka Tilla",
+  "hi": [
+   "मजनू का टीला"
+  ],
+  "query": "Majnu ka Tilla, Delhi, India"
+ },
+ {
+  "en": "Sadar Bazar",
+  "hi": [
+   "सदर बाज़ार",
+   "सदर बाजार"
+  ],
+  "query": "Sadar Bazar, Delhi, India"
+ },
+ {
+  "en": "Paharganj",
+  "hi": [
+   "पहाड़गंज"
+  ],
+  "query": "Paharganj, New Delhi, India"
+ },
+ {
+  "en": "ITO",
+  "hi": [
+   "आईटीओ"
+  ],
+  "query": "ITO, New Delhi, India"
+ },
+ {
+  "en": "India Gate",
+  "hi": [
+   "इंडिया गेट"
+  ],
+  "query": "India Gate, New Delhi, India"
+ },
+ {
+  "en": "Jangpura",
+  "hi": [
+   "जंगपुरा"
+  ],
+  "query": "Jangpura, New Delhi, India"
+ },
+ {
+  "en": "Azadpur",
+  "hi": [
+   "आज़ादपुर",
+   "आजादपुर"
+  ],
+  "query": "Azadpur, Delhi, India"
+ },
+ {
+  "en": "Narela",
+  "hi": [
+   "नरेला"
+  ],
+  "query": "Narela, Delhi, India"
+ },
+ {
+  "en": "Mehrauli",
+  "hi": [
+   "महरौली"
+  ],
+  "query": "Mehrauli, New Delhi, India"
+ },
+ {
+  "en": "Najafgarh",
+  "hi": [
+   "नजफगढ़",
+   "नजफगढ"
+  ],
+  "query": "Najafgarh, Delhi, India"
+ },
+ {
+  "en": "Tilak Nagar",
+  "hi": [
+   "तिलक नगर"
+  ],
+  "query": "Tilak Nagar, New Delhi, India"
+ },
+ {
+  "en": "Sarojini Nagar",
+  "hi": [
+   "सरोजिनी नगर"
+  ],
+  "query": "Sarojini Nagar, New Delhi, India"
+ },
+ {
+  "en": "Mukherjee Nagar",
+  "hi": [
+   "मुखर्जी नगर"
+  ],
+  "query": "Mukherjee Nagar, Delhi, India"
+ },
+ {
+  "en": "Civil Lines",
+  "hi": [
+   "सिविल लाइंस",
+   "सिविल लाइन्स"
+  ],
+  "query": "Civil Lines, Delhi, India"
+ },
+ {
+  "en": "Jahangirpuri",
+  "hi": [
+   "जहांगीरपुरी",
+   "जहाँगीरपुरी"
+  ],
+  "query": "Jahangirpuri, Delhi, India"
+ },
+ {
+  "en": "Mangolpuri",
+  "hi": [
+   "मंगोलपुरी"
+  ],
+  "query": "Mangolpuri, Delhi, India"
+ }
+]

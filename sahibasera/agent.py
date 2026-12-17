@@ -7,8 +7,10 @@ result. If Bedrock is unreachable, or USE_BEDROCK is not "1", `ask()` runs
 """
 from __future__ import annotations
 
+import json
 import os
 import re
+from pathlib import Path
 
 from . import service
 from .polly import synthesize_to_url
@@ -31,8 +33,8 @@ Rules:
 class Tools:
     """The three tools. Each call is logged so the API can return tool_calls."""
 
-    def __init__(self, ds: dict, asof: str | None = None):
-        self.ds, self.asof, self.calls = ds, asof, []
+    def __init__(self, ds: dict, asof: str | None = None, demo: bool = False):
+        self.ds, self.asof, self.demo, self.calls = ds, asof, demo, []
 
     def nearest_shelters(self, lat: float, lon: float, people: int = 1) -> dict:
         self.calls.append({"name": "nearest_shelters", "args": {"lat": lat, "lon": lon, "people": people}})
@@ -44,7 +46,7 @@ class Tools:
 
     def active_alerts(self, district: str = "") -> dict:
         self.calls.append({"name": "active_alerts", "args": {"district": district}})
-        a = service.alerts()
+        a = service.demo_alerts() if self.demo else service.alerts()
         if district:
             a["items"] = [i for i in a["items"] if district.upper() in i["district"].upper()]
             a["active"] = bool(a["items"])
@@ -113,6 +115,41 @@ def locate_from_text(ds: dict, question: str) -> tuple[float, float] | None:
     return (sum(r["lat"] for r in best) / len(best), sum(r["lon"] for r in best) / len(best))
 
 
+# ---------- place dictionary: Hindi and English names of well-known Delhi places ----------
+
+PLACES_PATH = Path(__file__).resolve().parent.parent / "data" / "delhi_places.json"
+_NUKTA_ETC = str.maketrans({"\u093c": None, "\u0901": "\u0902", "\u200d": None, "\u200c": None})
+_places_cache: list | None = None
+
+
+def _norm_hi(text: str) -> str:
+    """Lowercase, drop nukta and joiners, chandrabindu to anusvara, collapse spaces, so spelling variants match."""
+    return re.sub(r"\s+", " ", text.translate(_NUKTA_ETC).lower()).strip()
+
+
+def load_places() -> list[dict]:
+    """Places from data/delhi_places.json (coordinates: OpenStreetMap Nominatim, see scripts/build_places.py)."""
+    global _places_cache
+    if _places_cache is None:
+        doc = json.loads(PLACES_PATH.read_text(encoding="utf-8"))
+        _places_cache = [{**p, "names": sorted({_norm_hi(n) for n in [p["en"], *p["hi"]]}, key=len, reverse=True)}
+                         for p in doc["places"]]
+    return _places_cache
+
+
+def locate_place(question: str) -> tuple[float, float] | None:
+    """Point of the first dictionary place named in the question, longest name wins. None if no place matches."""
+    q = f" {_norm_hi(question)} "
+    best, best_len = None, 0
+    for p in load_places():
+        for n in p["names"]:
+            # ASCII names need word edges ("ito" must not match inside "kitoo"); Devanagari uses plain substring
+            hit = (f" {n} " in re.sub(r"[^\w ]", " ", q)) if n.isascii() else (n in q)
+            if hit and len(n) > best_len:
+                best, best_len = p, len(n)
+    return (best["lat"], best["lon"]) if best else None
+
+
 def format_shelter(s: dict, lang: str) -> str:
     phone = f", {s['phone']}" if s.get("phone") else ""
     if lang == "hi":
@@ -124,13 +161,16 @@ def format_shelter(s: dict, lang: str) -> str:
             f"last reported {s['last_reported']}{old}{phone}")
 
 
-def fallback_answer(ds: dict, question: str, lang: str, lat=None, lon=None, asof=None) -> dict:
-    """Deterministic path: no model. Fixed templates over tool results."""
-    tools = Tools(ds, asof)
-    if lat is None or lon is None:
-        pt = locate_from_text(ds, question)
-        if pt:
-            lat, lon = pt
+def fallback_answer(ds: dict, question: str, lang: str, lat=None, lon=None, asof=None, demo=False) -> dict:
+    """Deterministic path: no model. Fixed templates over tool results.
+
+    A place named in the question wins over the map position sent by the browser, because the
+    browser always sends some position (central Delhi by default) while a typed place is deliberate.
+    """
+    tools = Tools(ds, asof, demo)
+    pt = locate_place(question) or (locate_from_text(ds, question) if lat is None or lon is None else None)
+    if pt:
+        lat, lon = pt
     if lat is None or lon is None:
         msg = ("मुझे जगह समझ नहीं आई। कृपया अपनी लोकेशन चुनें या इलाके का नाम लिखें।" if lang == "hi"
                else "I could not place that location. Please share your location or name a locality.")
@@ -156,12 +196,12 @@ def fallback_answer(ds: dict, question: str, lang: str, lat=None, lon=None, asof
 
 # ---------- Strands on Bedrock ----------
 
-def bedrock_answer(ds: dict, question: str, lang: str, lat=None, lon=None, asof=None) -> dict:
+def bedrock_answer(ds: dict, question: str, lang: str, lat=None, lon=None, asof=None, demo=False) -> dict:
     """Run the Strands agent. Raises on any failure; the caller falls back."""
     from strands import Agent, tool
     from strands.models import BedrockModel
 
-    tools = Tools(ds, asof)
+    tools = Tools(ds, asof, demo)
     seen: list[dict] = []
 
     @tool
@@ -190,17 +230,18 @@ def bedrock_answer(ds: dict, question: str, lang: str, lat=None, lon=None, asof=
             "tool_calls": tools.calls, "mode": "bedrock"}
 
 
-def ask(ds: dict, question: str, lang: str = "en", lat=None, lon=None, asof=None, with_audio: bool = True) -> dict:
+def ask(ds: dict, question: str, lang: str = "en", lat=None, lon=None, asof=None, with_audio: bool = True,
+        demo: bool = False) -> dict:
     """Entry point for POST /api/ask."""
     lang = "hi" if lang == "hi" else "en"
     result = None
     if os.environ.get("USE_BEDROCK") == "1":
         try:
-            result = bedrock_answer(ds, question, lang, lat, lon, asof)
+            result = bedrock_answer(ds, question, lang, lat, lon, asof, demo)
         except Exception as e:  # any Bedrock/Strands trouble: use the deterministic path
             print("bedrock failed, using fallback:", type(e).__name__, e)
     if result is None:
-        result = fallback_answer(ds, question, lang, lat, lon, asof)
+        result = fallback_answer(ds, question, lang, lat, lon, asof, demo)
     if with_audio:
         result["audio_url"] = synthesize_to_url(result["answer"], lang)
     return result

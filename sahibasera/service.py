@@ -13,6 +13,33 @@ from .storage import Storage, get_storage
 IST = timezone(timedelta(hours=5, minutes=30))
 MAX_RESULTS = 5
 
+# DEMO cold-wave replay. A real cold night: IMD's Delhi monthly report for January 2026 lists
+# cold wave conditions on 11 to 15 Jan 2026 (https://mausam.imd.gov.in/newdelhi/archive/2026-02-03/press_release_en.pdf).
+# The shelter board's report for 1 to 14 Jan 2026 is saved in data/snapshots/, so the night of 13 Jan
+# can be replayed with the real headcounts of that night. It is a replay, never presented as a live alert.
+DEMO_DATE = "2026-01-13"
+DEMO_OCCUPANCY = "dusib_occupancy_2026-01-01_to_2026-01-14.html"
+DEMO_SOURCE = "https://mausam.imd.gov.in/newdelhi/archive/2026-02-03/press_release_en.pdf"
+_demo_cache: dict = {}
+
+
+def load_demo_dataset() -> dict:
+    """Dataset built from the January 2026 snapshot (cached in memory)."""
+    if "ds" not in _demo_cache:
+        snap = newest("dusib_shelter_list_*.html").parent
+        _demo_cache["ds"] = build_dataset((snap / DEMO_OCCUPANCY).read_text("utf-8", "replace"),
+                                          newest("dusib_shelter_list_*.html").read_text("utf-8", "replace"),
+                                          load_cache())
+    return _demo_cache["ds"]
+
+
+def demo_alerts() -> dict:
+    """The labelled DEMO alert shown when the cold-wave replay is on."""
+    return {"active": True, "demo": True, "items": [{
+        "district": "Delhi", "type": "COLD WAVE (DEMO REPLAY)", "issued_at": DEMO_DATE,
+        "text": (f"DEMO: replay of the real night of {DEMO_DATE}. IMD recorded cold wave conditions in Delhi "
+                 f"on 11 to 15 Jan 2026. This is not a live alert. Source: {DEMO_SOURCE}")}]}
+
 
 def load_dataset(storage: Storage | None = None) -> dict:
     """Dataset from storage; if empty, build it from the newest local snapshots."""
