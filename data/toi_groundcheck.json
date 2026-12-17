@@ -1,0 +1,36 @@
+{
+  "source": {
+    "url": "https://timesofindia.indiatimes.com/city/delhi/harsh-home-truths-about-shelters-how-delhis-failure-to-house-its-homeless-hides-behind-numbers-20k-beds-in-files/articleshow/126536231.cms",
+    "headline": "Harsh home truths about shelters: How Delhi\u2019s failure to house its homeless hides behind numbers; 20k beds in files",
+    "published": "2026-01-15T05:13:00+05:30",
+    "snapshot": "data/snapshots/toi_2026-12-18.html",
+    "ground_check_date": "2026-01-13",
+    "ground_check_date_note": "The article says beds were counted on 'Tuesday' and quotes DUSIB figures for 'Jan 13'. 13 Jan 2026 was a Tuesday.",
+    "recorded_before_estimator_run": "2026-12-18",
+    "caveat": "The article is from January 2026, an earlier winter than the December 2026 data the product serves. The check therefore replays the DUSIB report for 1 to 13 Jan 2026 (data/snapshots/dusib_occupancy_2026-01-01_to_2026-01-14.html) and compares the estimator with what the reporter counted that day. The shelter list used for capacity is the one served in December 2026 (20,940 total), not the 19,724 the article quotes."
+  },
+  "headline_claims": [
+    {"quote": "322 night shelters with nearly 20,000 beds (19,724 to be precise)", "listed_beds": 19724, "listed_shelters": 322},
+    {"quote": "when Delhi claims 19,724 beds but can provide only 6,500-7,000 on the ground", "ground_low": 6500, "ground_high": 7000, "who": "experts and activist Sunil Kumar Aledia, not a TOI headcount"}
+  ],
+  "shelters": [
+    {"id": "motia_khan_commercial", "ns_codes": ["028"], "listed": 540, "beds_counted": 15, "residents": null,
+     "quote": "In reality, 15 beds were available Tuesday, less than 3% of the claim", "match": "exact: article gives code 028"},
+    {"id": "chabi_ganj_ward1_hall", "ns_codes": ["629"], "listed": 100, "beds_counted": 38, "residents": null,
+     "quote": "Chabi Ganj, Ward-I community hall, listed for 100, had 38 beds", "match": "name match: Community Hall at 759/Ward-I, Chabi Ganj"},
+    {"id": "chabi_ganj_community_centre", "ns_codes": ["023"], "listed": 280, "beds_counted": 18, "residents": null,
+     "quote": "the Chabi Ganj Community Centre above it, claiming 280, was functioning at just 6%, with 18 beds", "match": "name match: 759/1 Chabi Ganj Community center"},
+    {"id": "yamuna_bazar", "ns_codes": ["098", "116", "215"], "listed": 50, "beds_counted": 19, "residents": null,
+     "quote": "At Yamuna Bazar, listed for 50, only 19 beds were ready (38%)", "match": "AMBIGUOUS: three 50-capacity Yamuna Bazar shelters; not scored"},
+    {"id": "mori_gate_gole_chakkar", "ns_codes": ["136"], "listed": 50, "beds_counted": 18, "residents": null,
+     "quote": "Even Mori Gate's Gole Chakkar, with a listed capacity of 50, had just 18 beds", "match": "name match: Mori Gate Gole Chakar"},
+    {"id": "majnu_ka_tilla_hall", "ns_codes": ["059"], "listed": 100, "beds_counted": 20, "residents": null,
+     "quote": "the 100-capacity community hall had 20 beds (20%)", "match": "name match: Aruna colony Majnu ka Tilla Community Hall"},
+    {"id": "majnu_ka_tilla_first_floor", "ns_codes": ["756"], "listed": 50, "beds_counted": 19, "beds_counted_range": [18, 20], "residents": null,
+     "quote": "the first-floor shelter listed at 50 had 18-20 beds", "match": "name match: Aruna colony Majnu ka Tilla First Floor; midpoint 19 of 18-20"},
+    {"id": "majnu_ka_tilla_other_50", "ns_codes": ["081"], "listed": 50, "beds_counted": 15, "residents": null,
+     "quote": "and another 50-capacity facility offered only 15 beds", "match": "weak: the other 50-capacity Majnu ka Tilla shelter is code 081 (only remaining one)"},
+    {"id": "nizamuddin_basti", "ns_codes": ["010"], "listed": 300, "beds_counted": 91, "residents": 95,
+     "quote": "had 95 residents on Jan 13. When checked on the ground, it was found to have 91 beds on Tuesday", "match": "name match: Nizamuddin Basti near Hazrat Nizamuddin Dargah (F.F.), listed 300"}
+  ]
+}
