@@ -33,6 +33,25 @@ def resolve_static(url_path: str) -> Path | None:
     return f
 
 
+def build_static_table() -> dict[str, tuple[bytes, str]]:
+    """Read every servable file under web/ once at start-up.
+
+    Requests only pick a key from this table, so no request value ever reaches a file path.
+    """
+    root = WEB.resolve()
+    table: dict[str, tuple[bytes, str]] = {}
+    for f in root.rglob("*"):
+        ctype = STATIC_TYPES.get(f.suffix.lower())
+        if ctype and f.is_file():
+            table["/" + f.relative_to(root).as_posix()] = (f.read_bytes(), ctype)
+    if "/index.html" in table:
+        table["/"] = table["/index.html"]
+    return table
+
+
+STATIC = build_static_table()
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, status: int, body: bytes, ctype: str) -> None:
         self.send_response(status)
@@ -58,11 +77,10 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path.startswith("/api/"):
             return self._api("GET")
-        f = resolve_static(u.path)
-        if f is None:
+        hit = STATIC.get(unquote(u.path))
+        if hit is None:
             return self._send(404, b"not found", "text/plain")
-        ctype = STATIC_TYPES[f.suffix.lower()]
-        self._send(200, f.read_bytes(), ctype)
+        self._send(200, *hit)
 
     def do_POST(self) -> None:
         self._api("POST")
