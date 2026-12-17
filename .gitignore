@@ -15,3 +15,5 @@ data/store/
 .pytest_cache/
 *.egg-info/
 infra/.venv/
+infra/layer/
+infra/cdk.out/
