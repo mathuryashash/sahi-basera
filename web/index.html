@@ -21,46 +21,61 @@
   </div>
 </header>
 
+<p id="headline" class="headline" aria-live="polite"></p>
+<p id="headline-sub" class="note headline-sub"></p>
+
+<div id="demo-banner" class="demo-banner" hidden role="status"></div>
 <div id="alert" class="alert" hidden role="alert"></div>
 <div id="datamode" class="note" hidden></div>
 
 <main>
-  <section class="card" aria-labelledby="gap-h">
+  <section class="card s-gap" aria-labelledby="gap-h">
     <h2 id="gap-h" data-i18n="gapTitle"></h2>
     <div id="gap"></div>
     <p class="note" id="gap-note"></p>
   </section>
 
-  <section class="card controls" aria-labelledby="find-h">
+  <section class="card controls s-find" aria-labelledby="find-h">
     <h2 id="find-h" data-i18n="findTitle"></h2>
     <button id="locate" class="btn primary" type="button" data-i18n="useLocation"></button>
     <p class="note" id="loc-status"></p>
     <div class="row">
-      <label class="field">
-        <span data-i18n="people"></span>
-        <input id="people" type="number" min="1" max="200" value="1" inputmode="numeric">
-      </label>
-      <label class="field">
-        <span data-i18n="replay"></span>
+      <div class="field people">
+        <label for="people" data-i18n="people"></label>
+        <div class="stepper">
+          <button id="people-minus" class="step" type="button" data-i18n-aria="fewer">&minus;</button>
+          <input id="people" type="number" min="1" max="200" value="1" inputmode="numeric">
+          <button id="people-plus" class="step" type="button" data-i18n-aria="more">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="date" data-i18n="replay"></label>
         <select id="date"></select>
-      </label>
+      </div>
     </div>
+    <div class="demo-switch">
+      <input id="demo" type="checkbox">
+      <label for="demo"><span class="demo-tag">DEMO</span> <span data-i18n="demoLabel"></span></label>
+    </div>
+    <p class="note" id="demo-help" data-i18n="demoHelp"></p>
   </section>
 
-  <section aria-labelledby="near-h">
+  <section class="s-near" aria-labelledby="near-h">
     <h2 id="near-h" data-i18n="nearTitle"></h2>
     <div id="cards"></div>
+    <button id="more" class="btn" type="button" hidden></button>
   </section>
 
-  <section class="card" aria-labelledby="map-h">
+  <section class="card s-map" aria-labelledby="map-h">
     <h2 id="map-h" data-i18n="mapTitle"></h2>
     <div id="map" role="application" aria-label="Map"></div>
     <p class="note" data-i18n="mapHint"></p>
   </section>
 
-  <section class="card" aria-labelledby="ask-h">
+  <section class="card s-ask" aria-labelledby="ask-h">
     <h2 id="ask-h" data-i18n="askTitle"></h2>
     <form id="ask-form">
+      <label for="question" class="sr" data-i18n="askTitle"></label>
       <textarea id="question" rows="2" data-i18n-ph="askPlaceholder"></textarea>
       <div class="row">
         <button class="btn primary" type="submit" data-i18n="askBtn"></button>

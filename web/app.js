@@ -56,7 +56,19 @@
       disclaimer: "These are likely places, not promises. Counts come from the shelter board and can be old. Always call the shelter first. In an emergency call 112.",
       noteVoice: "Voice for this language is not available on this device.",
       unit: "beds",
-      dash: "none"
+      dash: "none",
+      headline: "Delhi lists {l} beds. The most ever seen in one night: {p}.",
+      headlineSub: "Sum of each shelter's own busiest night in the shelter board's report. Source: Delhi Urban Shelter Improvement Board.",
+      showMore: "Show {n} more",
+      showLess: "Show fewer",
+      fewer: "One fewer person",
+      more: "One more person",
+      demoLabel: "Cold wave demo: replay a real cold night",
+      demoHelp: "DEMO only. Replays the night of {d} (IMD recorded cold wave in Delhi on 11 to 15 Jan 2026) with that night's real shelter counts. It is not a live alert.",
+      demoBanner: "DEMO REPLAY: night of {d}. Not live. Real cold wave night, real shelter counts from that night.",
+      demoNeedsApi: "Demo needs the live API.",
+      shelterNo: "Shelter",
+      types: {}
     },
     hi: {
       tagline: "शेल्टर बोर्ड की अपनी गिनती से पता चलता है कि कहाँ जगह हो सकती है",
@@ -105,16 +117,29 @@
       disclaimer: "ये संभावित जगहें हैं, पक्का वादा नहीं। गिनती शेल्टर बोर्ड से आती है और पुरानी हो सकती है। जाने से पहले ज़रूर फ़ोन करें। आपात स्थिति में 112 पर फ़ोन करें।",
       noteVoice: "इस डिवाइस पर इस भाषा की आवाज़ उपलब्ध नहीं है।",
       unit: "बिस्तर",
-      dash: "कोई नहीं"
+      dash: "कोई नहीं",
+      headline: "दिल्ली में {l} बिस्तर लिखे हैं। एक रात में सबसे ज़्यादा देखे गए: {p}।",
+      headlineSub: "हर शेल्टर की अपनी सबसे भरी रात का जोड़, शेल्टर बोर्ड की रिपोर्ट से। स्रोत: दिल्ली शहरी आश्रय सुधार बोर्ड।",
+      showMore: "{n} और दिखाएँ",
+      showLess: "कम दिखाएँ",
+      fewer: "एक व्यक्ति कम",
+      more: "एक व्यक्ति और",
+      demoLabel: "शीत लहर डेमो: असली ठंडी रात दोबारा देखें",
+      demoHelp: "सिर्फ़ डेमो। {d} की रात दिखाता है (IMD ने 11 से 15 जनवरी 2026 को दिल्ली में शीत लहर दर्ज की) और उस रात की असली शेल्टर गिनती। यह लाइव चेतावनी नहीं है।",
+      demoBanner: "डेमो रीप्ले: {d} की रात। लाइव नहीं। असली शीत लहर की रात, उस रात की असली शेल्टर गिनती।",
+      demoNeedsApi: "डेमो के लिए लाइव API चाहिए।",
+      shelterNo: "शेल्टर",
+      types: { "Tent": "टेंट", "Porta Cabin": "पोर्टा केबिन", "Rcc Building": "पक्की इमारत", "Summer Shelters": "गर्मी के शेल्टर", "Special Drive": "विशेष अभियान", "Temporary Building": "अस्थायी इमारत" }
     }
   };
 
+  var DEMO_DATE = "2026-01-13"; // a real IMD cold wave night, covered by the saved January 2026 shelter report
   var DELHI = { lat: 28.6139, lon: 77.209 };
   var S = {
     lang: localStorage.getItem("sb_lang") || (/^hi/i.test(navigator.language || "") ? "hi" : "en"),
     pos: { lat: DELHI.lat, lon: DELHI.lon },
     shelters: [], summary: null, alerts: null,
-    live: false, date: "", lastAnswer: null, map: null, layer: null, me: null, locKey: "locDefault"
+    live: false, date: "", demo: false, showAll: false, lastAnswer: null, map: null, layer: null, me: null, locKey: "locDefault"
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -140,8 +165,9 @@
     if (CFG.mode === "live") return Promise.resolve(true);
     return getJSON(CFG.apiBase + "/summary").then(function () { return true; }, function () { return false; });
   }
+  function demoQ(first) { return S.demo ? (first ? "?" : "&") + "demo=cold" : ""; }
   function load(name, live, query) {
-    if (live) return getJSON(CFG.apiBase + "/" + name + (query || ""));
+    if (live) return getJSON(CFG.apiBase + "/" + name + (query || demoQ(true)));
     return getJSON(CFG.sampleBase + "/" + name + ".json");
   }
 
@@ -179,13 +205,19 @@
       })
       .filter(function (s) { return !s.stale && s.likely_room > 0; })
       .sort(function (a, b) { return a.distance_km - b.distance_km; })
-      .slice(0, 3);
+      .slice(0, 5);
   }
 
   /* ---------- render ---------- */
   function applyStatic() {
     document.documentElement.lang = S.lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-aria"))); });
+    $("demo-help").textContent = fmt(t("demoHelp"), { d: DEMO_DATE });
+    var banner = $("demo-banner");
+    banner.hidden = !S.demo;
+    banner.textContent = S.demo ? fmt(t("demoBanner"), { d: DEMO_DATE }) : "";
+    $("date").disabled = S.demo;
     document.querySelectorAll("[data-i18n-ph]").forEach(function (n) { n.placeholder = t(n.getAttribute("data-i18n-ph")); });
     $("lang-hi").setAttribute("aria-pressed", S.lang === "hi");
     $("lang-en").setAttribute("aria-pressed", S.lang === "en");
@@ -204,7 +236,7 @@
     a.textContent = "";
     var al = S.alerts;
     if (al && al.active && al.items && al.items.length) {
-      a.className = "alert";
+      a.className = al.demo ? "alert demo" : "alert";
       al.items.slice(0, 2).forEach(function (i) {
         var p = el("div", null, t("alertPrefix") + ": " + (i.district || "") + " " + (i.type || "") + ". " + (i.text || ""));
         a.appendChild(p);
@@ -233,17 +265,23 @@
     g.textContent = "";
     if (!sm) { g.textContent = t("loading"); return; }
     var list = sm.capacity_listed, peak = sm.peak_seen_total;
+    $("headline").textContent = fmt(t("headline"), { l: num(list), p: num(peak) });
+    $("headline-sub").textContent = t("headlineSub");
     g.appendChild(el("div", "big", fmt(t("gapLead"), { l: num(list), p: num(peak) })));
     var bars = el("div", "bars");
     var max = Math.max(list, peak, 1);
     bars.appendChild(barRow(t("listed"), list, max, "listed"));
     bars.appendChild(barRow(t("seen"), peak, max, "seen"));
     g.appendChild(bars);
-    $("gap-note").textContent = fmt(t("gapNote"), { n: num(sm.shelters_listed), s: num(sm.stale_count), u: sm.source_updated_text || sm.updated_at || "-" });
+    $("gap-note").textContent = fmt(t("gapNote"), { n: num(sm.shelters_listed), s: num(sm.stale_count), u: S.demo ? "DEMO " + DEMO_DATE : (sm.source_updated_text || sm.updated_at || "-") });
   }
 
   function card(s) {
     var c = el("article", "shelter");
+    var kick = [t("shelterNo") + " " + s.ns_code];
+    if (s.type) kick.push(t("types")[s.type] || s.type);
+    if (s.agency) kick.push(s.agency);
+    c.appendChild(el("div", "kicker", kick.join(" \u00b7 ")));
     c.appendChild(el("h3", null, s.name));
     var meta = [];
     if (s.distance_km != null) meta.push(s.distance_km.toFixed(1) + " " + t("km"));
@@ -283,7 +321,11 @@
     var box = $("cards");
     box.textContent = "";
     if (!list.length) { box.appendChild(el("p", "note", t("noResults"))); return; }
-    list.forEach(function (s) { box.appendChild(card(s)); });
+    var shown = S.showAll ? list : list.slice(0, 3);
+    shown.forEach(function (s) { box.appendChild(card(s)); });
+    var more = $("more");
+    more.hidden = list.length <= 3;
+    more.textContent = S.showAll ? t("showLess") : fmt(t("showMore"), { n: list.length - 3 });
   }
 
   /* ---------- map ---------- */
@@ -313,7 +355,7 @@
       var color = isNear ? "#ffb020" : (s.stale ? "#64748b" : "#60a5fa");
       var m = L.circleMarker([s.lat, s.lon], { radius: isNear ? 11 : 6, color: "#0b0f17", weight: 2, fillColor: color, fillOpacity: 0.95 });
       var pop = el("div");
-      pop.appendChild(el("b", null, s.name));
+      pop.appendChild(el("b", null, s.ns_code + " " + s.name));
       pop.appendChild(el("div", null, t("likely") + ": " + num(s.likely_room) + " (" + t("lastRep") + " " + (s.last_reported || t("never")) + ")"));
       pop.appendChild(el("div", null, t("callFirst")));
       m.bindPopup(pop);
@@ -332,12 +374,12 @@
     var people = Math.max(1, parseInt($("people").value, 10) || 1);
     var p;
     if (S.live) {
-      var q = "?lat=" + S.pos.lat + "&lon=" + S.pos.lon + "&people=" + people + (S.date ? "&date=" + S.date : "");
+      var q = "?lat=" + S.pos.lat + "&lon=" + S.pos.lon + "&people=" + people + (S.date && !S.demo ? "&date=" + S.date : "") + demoQ(false);
       p = getJSON(CFG.apiBase + "/nearest" + q).then(function (r) { return r.shelters || []; });
     } else {
       p = Promise.resolve(localNearest());
     }
-    return p.then(function (list) { renderCards(list); drawMap(list); }, function () { renderCards([]); drawMap([]); });
+    return p.then(function (list) { S.lastList = list; renderCards(list); drawMap(list); }, function () { renderCards([]); drawMap([]); });
   }
 
   function fillDates() {
@@ -391,6 +433,7 @@
     out.textContent = t("asking");
     $("speak").hidden = true;
     var body = { question: q, lang: S.lang, lat: S.pos.lat, lon: S.pos.lon };
+    if (S.demo) body.demo = "cold";
     var p = S.live
       ? getJSON(CFG.apiBase + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       : load("ask", false).catch(function () { return null; }).then(function (r) { if (!r) throw new Error("no sample"); return r; });
@@ -427,14 +470,32 @@
     $("speak").onclick = speak;
     if (window.speechSynthesis) speechSynthesis.getVoices();
 
-    detectMode().then(function (live) {
-      S.live = live;
-      return Promise.all([
-        load("summary", live).catch(function () { return null; }),
-        load("shelters", live).catch(function () { return []; }),
-        load("alerts", live).catch(function () { return null; })
-      ]);
-    }).then(function (r) {
+    $("people-minus").onclick = function () { stepPeople(-1); };
+    $("people-plus").onclick = function () { stepPeople(1); };
+    $("more").onclick = function () { S.showAll = !S.showAll; renderCards(S.lastList || []); };
+    $("demo").onchange = function () {
+      if (!S.live) { $("demo").checked = false; $("loc-status").textContent = t("demoNeedsApi"); return; }
+      S.demo = $("demo").checked;
+      S.date = "";
+      S.showAll = false;
+      if (S.demo) { S.pos = { lat: 28.6667, lon: 77.2290 }; S.locKey = "locMap"; }  // Kashmere Gate, the busiest cluster
+      reload();
+    };
+    detectMode().then(function (live) { S.live = live; return reload(); });
+  }
+  function stepPeople(d) {
+    var i = $("people");
+    i.value = Math.min(200, Math.max(1, (parseInt(i.value, 10) || 1) + d));
+    S.showAll = false;
+    refreshNearest();
+  }
+  function reload() {
+    var live = S.live;
+    return Promise.all([
+      load("summary", live).catch(function () { return null; }),
+      load("shelters", live).catch(function () { return []; }),
+      load("alerts", live).catch(function () { return null; })
+    ]).then(function (r) {
       S.summary = r[0]; S.shelters = r[1] || []; S.alerts = r[2];
       applyStatic(); renderAlert(); renderGap(); fillDates();
       return refreshNearest();
