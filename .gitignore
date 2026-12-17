@@ -11,3 +11,7 @@ cdk.out/
 .pytest_cache/
 dist/
 .DS_Store
+data/store/
+.pytest_cache/
+*.egg-info/
+infra/.venv/
