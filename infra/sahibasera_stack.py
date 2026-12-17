@@ -40,6 +40,7 @@ class SahiBaseraStack(Stack):
             block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
             encryption=s3.BucketEncryption.S3_MANAGED,
             enforce_ssl=True,
+            versioned=True,
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=True,
         )
@@ -62,7 +63,8 @@ class SahiBaseraStack(Stack):
                 compatible_runtimes=[_lambda.Runtime.PYTHON_3_13],
                 compatible_architectures=[_lambda.Architecture.ARM_64],
                 description="strands-agents and its dependencies"))
-        env = {"TABLE_NAME": table.table_name, "BUCKET_NAME": bucket.bucket_name}
+        env = {"TABLE_NAME": table.table_name, "BUCKET_NAME": bucket.bucket_name,
+               "BUCKET_OWNER": self.account}
 
         def fn(name: str, handler: str, timeout: int, memory: int, extra_env: dict | None = None,
                with_layer: bool = False) -> _lambda.Function:
@@ -100,14 +102,14 @@ class SahiBaseraStack(Stack):
                 "arn:aws:bedrock:*::foundation-model/amazon.nova-*",
                 f"arn:aws:bedrock:*:{self.account}:inference-profile/*.amazon.nova-*",
             ]))
-        agent_fn.add_to_role_policy(iam.PolicyStatement(actions=["polly:SynthesizeSpeech"], resources=["*"]))
+        # Polly SynthesizeSpeech has no resource-level scoping for plain text input (only optional
+        # lexicons), so "*" is the narrowest valid resource. The action list is the limit.
+        agent_fn.add_to_role_policy(iam.PolicyStatement(
+            actions=["polly:SynthesizeSpeech"], resources=["*"]))  # NOSONAR
 
         # HTTP API: POST /api/ask -> agent, every other /api/* route -> api
-        http = apigw.HttpApi(
-            self, "HttpApi",
-            cors_preflight=apigw.CorsPreflightOptions(
-                allow_origins=["*"], allow_methods=[apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST],
-                allow_headers=["Content-Type"]))
+        # No CORS: the browser calls /api/* on the same CloudFront origin, so no cross-origin access is granted.
+        http = apigw.HttpApi(self, "HttpApi")
         http.add_routes(path="/api/ask", methods=[apigw.HttpMethod.POST],
                         integration=apigw_int.HttpLambdaIntegration("AskInt", agent_fn))
         http.add_routes(path="/api/{proxy+}", methods=[apigw.HttpMethod.GET],

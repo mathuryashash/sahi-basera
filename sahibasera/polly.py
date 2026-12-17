@@ -20,15 +20,17 @@ def synthesize_to_url(text: str, lang: str) -> str | None:
     try:
         import boto3
         bucket = os.environ["BUCKET_NAME"]
+        owner = os.environ["BUCKET_OWNER"]  # account id: refuse a bucket owned by anyone else
         key = "audio/" + hashlib.sha256(f"{lang}|{text}".encode()).hexdigest()[:32] + ".mp3"
         s3 = boto3.client("s3")
         try:
-            s3.head_object(Bucket=bucket, Key=key)
+            s3.head_object(Bucket=bucket, Key=key, ExpectedBucketOwner=owner)
         except Exception:
             audio = boto3.client("polly").synthesize_speech(
                 Text=text[:2900], OutputFormat="mp3", VoiceId=VOICE_ID, Engine=ENGINE,
                 LanguageCode=LANG_CODES.get(lang, "en-IN"))["AudioStream"].read()
-            s3.put_object(Bucket=bucket, Key=key, Body=audio, ContentType="audio/mpeg")
+            s3.put_object(Bucket=bucket, Key=key, Body=audio, ContentType="audio/mpeg",
+                          ExpectedBucketOwner=owner)
         return s3.generate_presigned_url("get_object", Params={"Bucket": bucket, "Key": key},
                                          ExpiresIn=URL_EXPIRY_SECONDS)
     except Exception as e:

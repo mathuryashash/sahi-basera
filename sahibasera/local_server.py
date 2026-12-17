@@ -1,15 +1,14 @@
-"""Local server: the API plus the web/ folder on http://localhost:8000.
+"""Local server: the API plus the web/ folder on localhost:8000, bound to 127.0.0.1 (no CORS: same origin).
 
 Run: python -m sahibasera.local_server [port]
 """
 from __future__ import annotations
 
 import json
-import mimetypes
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qsl, urlparse
+from urllib.parse import parse_qsl, unquote, urlparse
 
 from .api import route
 from .storage import LocalStorage
@@ -18,12 +17,28 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 STORAGE = LocalStorage()
 
 
+STATIC_TYPES = {
+    ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+    ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon",
+}
+
+
+def resolve_static(url_path: str) -> Path | None:
+    """Map a URL path to a file under web/, or None. Only listed file types; never leaves web/."""
+    root = WEB.resolve()
+    f = (root / (unquote(url_path).lstrip("/") or "index.html")).resolve()
+    if root not in f.parents or not f.is_file() or f.suffix.lower() not in STATIC_TYPES:
+        return None
+    return f
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, status: int, body: bytes, ctype: str) -> None:
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(body)
 
@@ -43,30 +58,20 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path.startswith("/api/"):
             return self._api("GET")
-        rel = u.path.lstrip("/") or "index.html"
-        f = (WEB / rel).resolve()
-        if WEB.resolve() not in f.parents and f != WEB.resolve() or not f.is_file():
+        f = resolve_static(u.path)
+        if f is None:
             return self._send(404, b"not found", "text/plain")
-        ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
-        if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
-            ctype += "; charset=utf-8"
+        ctype = STATIC_TYPES[f.suffix.lower()]
         self._send(200, f.read_bytes(), ctype)
 
     def do_POST(self) -> None:
         self._api("POST")
 
-    def do_OPTIONS(self) -> None:
-        self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
-
 
 def main(argv: list[str]) -> None:
     port = int(argv[1]) if len(argv) > 1 else 8000
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Sahi Basera on http://localhost:{port}")
+    print(f"Sahi Basera local server: open localhost:{port} in a browser (127.0.0.1 only)")
     srv.serve_forever()
 
 
