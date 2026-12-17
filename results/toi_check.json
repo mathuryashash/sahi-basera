@@ -1,0 +1,221 @@
+{
+ "ground_check_date": "2026-01-13",
+ "caveat": "The article is from January 2026, an earlier winter than the December 2026 data the product serves. The check therefore replays the DUSIB report for 1 to 13 Jan 2026 (data/snapshots/dusib_occupancy_2026-01-01_to_2026-01-14.html) and compares the estimator with what the reporter counted that day. The shelter list used for capacity is the one served in December 2026 (20,940 total), not the 19,724 the article quotes.",
+ "scored_count": 8,
+ "not_scored": [
+  "yamuna_bazar"
+ ],
+ "peak_closer_than_listed": 8,
+ "peak_within_25pct_of_beds": 4,
+ "peak_below_reporter_beds": 3,
+ "misses_peak_not_within_25pct": [
+  "motia_khan_commercial",
+  "chabi_ganj_community_centre",
+  "majnu_ka_tilla_hall",
+  "majnu_ka_tilla_other_50"
+ ],
+ "sum_listed_scored": 1470,
+ "sum_beds_counted_scored": 234,
+ "sum_peak_scored": 249,
+ "citywide": {
+  "capacity_listed": 20940,
+  "peak_seen_total_1_to_13_jan": 8349,
+  "last_night_total_13_jan": 7599,
+  "activist_ground_estimate": [
+   6500,
+   7000
+  ],
+  "peak_total_inside_activist_range": false
+ },
+ "rows": [
+  {
+   "id": "motia_khan_commercial",
+   "ns_codes": [
+    "028"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 540,
+   "beds_counted_by_reporter": 15,
+   "scored": true,
+   "listed_in_dusib_snapshot": 540,
+   "estimator_peak_seen": 9,
+   "estimator_last_night": 7,
+   "estimator_likely_room": 2,
+   "estimator_confidence": "high",
+   "listed_over_beds": 36.0,
+   "peak_over_beds": 0.6,
+   "abs_error_listed": 525,
+   "abs_error_peak": 6,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": false,
+   "peak_below_beds": true
+  },
+  {
+   "id": "chabi_ganj_ward1_hall",
+   "ns_codes": [
+    "629"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 100,
+   "beds_counted_by_reporter": 38,
+   "scored": true,
+   "listed_in_dusib_snapshot": 100,
+   "estimator_peak_seen": 44,
+   "estimator_last_night": 39,
+   "estimator_likely_room": 5,
+   "estimator_confidence": "high",
+   "listed_over_beds": 2.63,
+   "peak_over_beds": 1.16,
+   "abs_error_listed": 62,
+   "abs_error_peak": 6,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": true,
+   "peak_below_beds": false
+  },
+  {
+   "id": "chabi_ganj_community_centre",
+   "ns_codes": [
+    "023"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 280,
+   "beds_counted_by_reporter": 18,
+   "scored": true,
+   "listed_in_dusib_snapshot": 280,
+   "estimator_peak_seen": 12,
+   "estimator_last_night": 11,
+   "estimator_likely_room": 1,
+   "estimator_confidence": "high",
+   "listed_over_beds": 15.56,
+   "peak_over_beds": 0.67,
+   "abs_error_listed": 262,
+   "abs_error_peak": 6,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": false,
+   "peak_below_beds": true
+  },
+  {
+   "id": "yamuna_bazar",
+   "ns_codes": [
+    "098",
+    "116",
+    "215"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 50,
+   "beds_counted_by_reporter": 19,
+   "scored": false,
+   "note": "AMBIGUOUS: three 50-capacity Yamuna Bazar shelters; not scored"
+  },
+  {
+   "id": "mori_gate_gole_chakkar",
+   "ns_codes": [
+    "136"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 50,
+   "beds_counted_by_reporter": 18,
+   "scored": true,
+   "listed_in_dusib_snapshot": 50,
+   "estimator_peak_seen": 22,
+   "estimator_last_night": 21,
+   "estimator_likely_room": 1,
+   "estimator_confidence": "high",
+   "listed_over_beds": 2.78,
+   "peak_over_beds": 1.22,
+   "abs_error_listed": 32,
+   "abs_error_peak": 4,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": true,
+   "peak_below_beds": false
+  },
+  {
+   "id": "majnu_ka_tilla_hall",
+   "ns_codes": [
+    "059"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 100,
+   "beds_counted_by_reporter": 20,
+   "scored": true,
+   "listed_in_dusib_snapshot": 100,
+   "estimator_peak_seen": 33,
+   "estimator_last_night": 27,
+   "estimator_likely_room": 6,
+   "estimator_confidence": "high",
+   "listed_over_beds": 5.0,
+   "peak_over_beds": 1.65,
+   "abs_error_listed": 80,
+   "abs_error_peak": 13,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": false,
+   "peak_below_beds": false
+  },
+  {
+   "id": "majnu_ka_tilla_first_floor",
+   "ns_codes": [
+    "756"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 50,
+   "beds_counted_by_reporter": 19,
+   "scored": true,
+   "listed_in_dusib_snapshot": 50,
+   "estimator_peak_seen": 22,
+   "estimator_last_night": 21,
+   "estimator_likely_room": 1,
+   "estimator_confidence": "high",
+   "listed_over_beds": 2.63,
+   "peak_over_beds": 1.16,
+   "abs_error_listed": 31,
+   "abs_error_peak": 3,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": true,
+   "peak_below_beds": false
+  },
+  {
+   "id": "majnu_ka_tilla_other_50",
+   "ns_codes": [
+    "081"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 50,
+   "beds_counted_by_reporter": 15,
+   "scored": true,
+   "listed_in_dusib_snapshot": 50,
+   "estimator_peak_seen": 9,
+   "estimator_last_night": 8,
+   "estimator_likely_room": 1,
+   "estimator_confidence": "high",
+   "listed_over_beds": 3.33,
+   "peak_over_beds": 0.6,
+   "abs_error_listed": 35,
+   "abs_error_peak": 6,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": false,
+   "peak_below_beds": true
+  },
+  {
+   "id": "nizamuddin_basti",
+   "ns_codes": [
+    "010"
+   ],
+   "quote_found_in_article": true,
+   "listed_in_article": 300,
+   "beds_counted_by_reporter": 91,
+   "scored": true,
+   "listed_in_dusib_snapshot": 300,
+   "estimator_peak_seen": 98,
+   "estimator_last_night": 93,
+   "estimator_likely_room": 5,
+   "estimator_confidence": "high",
+   "listed_over_beds": 3.3,
+   "peak_over_beds": 1.08,
+   "abs_error_listed": 209,
+   "abs_error_peak": 7,
+   "peak_closer_than_listed": true,
+   "peak_within_25pct_of_beds": true,
+   "peak_below_beds": false
+  }
+ ]
+}
