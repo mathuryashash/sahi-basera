@@ -1,0 +1,330 @@
+{
+ "answer": "4 लोगों के लिए पास के शेल्टर: Mori Gate Terminal - 2, 0.52 किमी, संभावित जगह 7 लोग, आख़िरी रिपोर्ट 2026-12-16; Lahori Gate, 1.45 किमी, संभावित जगह 4 लोग, आख़िरी रिपोर्ट 2026-12-16, 9312668807; Jama Masjid-IV, 1.67 किमी, संभावित जगह 4 लोग, आख़िरी रिपोर्ट 2026-12-16। यह गिनती का अनुमान है, खाली बिस्तर नहीं। पहले फ़ोन करें।",
+ "lang": "hi",
+ "audio_url": null,
+ "shelters": [
+  {
+   "ns_code": "210",
+   "name": "Mori Gate Terminal - 2",
+   "type": "Porta Cabin",
+   "agency": "Jyoti Samajik Sewa Sanstha",
+   "address": null,
+   "phone": null,
+   "lat": 28.664203,
+   "lon": 77.223739,
+   "geo_approx": true,
+   "capacity_listed": 50,
+   "peak_seen": 21,
+   "avg_night": 13.7,
+   "last_night": 14,
+   "last_reported": "2026-12-16",
+   "likely_room": 7,
+   "confidence": "high",
+   "stale": false,
+   "history": [
+    {
+     "date": "2026-12-01",
+     "day": 7,
+     "night": 13
+    },
+    {
+     "date": "2026-12-02",
+     "day": 7,
+     "night": 13
+    },
+    {
+     "date": "2026-12-03",
+     "day": 6,
+     "night": 14
+    },
+    {
+     "date": "2026-12-04",
+     "day": 9,
+     "night": 21
+    },
+    {
+     "date": "2026-12-05",
+     "day": 5,
+     "night": 12
+    },
+    {
+     "date": "2026-12-06",
+     "day": 5,
+     "night": 12
+    },
+    {
+     "date": "2026-12-07",
+     "day": 6,
+     "night": 13
+    },
+    {
+     "date": "2026-12-08",
+     "day": 6,
+     "night": 13
+    },
+    {
+     "date": "2026-12-09",
+     "day": 5,
+     "night": 14
+    },
+    {
+     "date": "2026-12-10",
+     "day": 7,
+     "night": 12
+    },
+    {
+     "date": "2026-12-11",
+     "day": 7,
+     "night": 15
+    },
+    {
+     "date": "2026-12-12",
+     "day": 6,
+     "night": 14
+    },
+    {
+     "date": "2026-12-13",
+     "day": 6,
+     "night": 13
+    },
+    {
+     "date": "2026-12-14",
+     "day": 8,
+     "night": 13
+    },
+    {
+     "date": "2026-12-15",
+     "day": 7,
+     "night": 13
+    },
+    {
+     "date": "2026-12-16",
+     "day": 6,
+     "night": 14
+    }
+   ],
+   "distance_km": 0.52
+  },
+  {
+   "ns_code": "007",
+   "name": "Lahori Gate",
+   "type": "Rcc Building",
+   "agency": "Rachna Womens Development Association",
+   "address": "Near Police Station, Adj. Lahori Gate Chowk, Walled City Museum Bldg.",
+   "phone": "9312668807",
+   "lat": 28.65584,
+   "lon": 77.238722,
+   "geo_approx": true,
+   "capacity_listed": 350,
+   "peak_seen": 125,
+   "avg_night": 120.7,
+   "last_night": 121,
+   "last_reported": "2026-12-16",
+   "likely_room": 4,
+   "confidence": "high",
+   "stale": false,
+   "history": [
+    {
+     "date": "2026-12-01",
+     "day": 107,
+     "night": 123
+    },
+    {
+     "date": "2026-12-02",
+     "day": 107,
+     "night": 122
+    },
+    {
+     "date": "2026-12-03",
+     "day": 106,
+     "night": 125
+    },
+    {
+     "date": "2026-12-04",
+     "day": 101,
+     "night": 120
+    },
+    {
+     "date": "2026-12-05",
+     "day": 104,
+     "night": 118
+    },
+    {
+     "date": "2026-12-06",
+     "day": 105,
+     "night": 120
+    },
+    {
+     "date": "2026-12-07",
+     "day": 104,
+     "night": 118
+    },
+    {
+     "date": "2026-12-08",
+     "day": 103,
+     "night": 120
+    },
+    {
+     "date": "2026-12-09",
+     "day": 101,
+     "night": 120
+    },
+    {
+     "date": "2026-12-10",
+     "day": 103,
+     "night": 120
+    },
+    {
+     "date": "2026-12-11",
+     "day": 107,
+     "night": 121
+    },
+    {
+     "date": "2026-12-12",
+     "day": 108,
+     "night": 118
+    },
+    {
+     "date": "2026-12-13",
+     "day": 108,
+     "night": 121
+    },
+    {
+     "date": "2026-12-14",
+     "day": 107,
+     "night": 123
+    },
+    {
+     "date": "2026-12-15",
+     "day": 107,
+     "night": 121
+    },
+    {
+     "date": "2026-12-16",
+     "day": 107,
+     "night": 121
+    }
+   ],
+   "distance_km": 1.45
+  },
+  {
+   "ns_code": "114",
+   "name": "Jama Masjid-IV",
+   "type": "Porta Cabin",
+   "agency": "Sadik Masih Medical Social Servant Society",
+   "address": null,
+   "phone": null,
+   "lat": 28.650921,
+   "lon": 77.232394,
+   "geo_approx": true,
+   "capacity_listed": 50,
+   "peak_seen": 19,
+   "avg_night": 16,
+   "last_night": 15,
+   "last_reported": "2026-12-16",
+   "likely_room": 4,
+   "confidence": "high",
+   "stale": false,
+   "history": [
+    {
+     "date": "2026-12-01",
+     "day": 17,
+     "night": 16
+    },
+    {
+     "date": "2026-12-02",
+     "day": 20,
+     "night": 19
+    },
+    {
+     "date": "2026-12-03",
+     "day": 12,
+     "night": 14
+    },
+    {
+     "date": "2026-12-04",
+     "day": 20,
+     "night": 18
+    },
+    {
+     "date": "2026-12-05",
+     "day": 20,
+     "night": 17
+    },
+    {
+     "date": "2026-12-06",
+     "day": 19,
+     "night": 16
+    },
+    {
+     "date": "2026-12-07",
+     "day": 19,
+     "night": 18
+    },
+    {
+     "date": "2026-12-08",
+     "day": 12,
+     "night": 13
+    },
+    {
+     "date": "2026-12-09",
+     "day": 12,
+     "night": 14
+    },
+    {
+     "date": "2026-12-10",
+     "day": 19,
+     "night": 16
+    },
+    {
+     "date": "2026-12-11",
+     "day": 12,
+     "night": 16
+    },
+    {
+     "date": "2026-12-12",
+     "day": 18,
+     "night": 17
+    },
+    {
+     "date": "2026-12-13",
+     "day": 12,
+     "night": 16
+    },
+    {
+     "date": "2026-12-14",
+     "day": 12,
+     "night": 15
+    },
+    {
+     "date": "2026-12-15",
+     "day": 19,
+     "night": 16
+    },
+    {
+     "date": "2026-12-16",
+     "day": 17,
+     "night": 15
+    }
+   ],
+   "distance_km": 1.67
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "nearest_shelters",
+   "args": {
+    "lat": 28.66557,
+    "lon": 77.22882,
+    "people": 4
+   }
+  },
+  {
+   "name": "active_alerts",
+   "args": {
+    "district": ""
+   }
+  }
+ ],
+ "mode": "fallback"
+}

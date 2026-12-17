@@ -75,26 +75,40 @@ _STOP = {"near", "shelter", "shelters", "where", "take", "people", "with", "room
          "five", "three", "kids", "children"}
 
 
+def _words(text: str) -> list[str]:
+    return re.sub(r"[^a-z0-9 ]", " ", text.lower()).split()
+
+
 def locate_from_text(ds: dict, question: str) -> tuple[float, float] | None:
     """Find a point from a place name by matching shelter names and addresses that have coordinates.
 
-    Returns the mean position of the best-matching shelters. No invented coordinates.
+    Misspelt words are mapped to the closest word used in shelter names (difflib, cutoff 0.8).
+    A match needs at least min(2, number of place words) matching words, so one common word
+    such as "gate" cannot place a user on its own. Returns the mean position of the best
+    matching shelters. No invented coordinates.
     """
-    q = re.sub(r"[^a-z0-9 ]", " ", question.lower())
-    toks = [t for t in q.split() if len(t) > 3 and t not in _STOP]
+    import difflib
+    geo = [r for r in ds["shelters"] if r.get("lat") is not None]
+    vocab = sorted({w for r in ds["shelters"] for w in _words(f"{r['name']} {r.get('address') or ''}") if len(w) > 3})
+    toks = []
+    for t in _words(question):
+        if len(t) <= 3 or t in _STOP:
+            continue
+        if t not in vocab:
+            close = difflib.get_close_matches(t, vocab, n=1, cutoff=0.8)
+            t = close[0] if close else t
+        toks.append(t)
     if not toks:
         return None
     best, best_n = [], 0
-    for r in ds["shelters"]:
-        if r.get("lat") is None:
-            continue
-        words = re.sub(r"[^a-z0-9 ]", " ", f"{r['name']} {r.get('address') or ''}".lower()).split()
+    for r in geo:
+        words = set(_words(f"{r['name']} {r.get('address') or ''}"))
         n = sum(1 for t in toks if t in words)
         if n > best_n:
             best, best_n = [r], n
         elif n == best_n and n > 0:
             best.append(r)
-    if not best:
+    if not best or best_n < min(2, len(toks)):
         return None
     return (sum(r["lat"] for r in best) / len(best), sum(r["lon"] for r in best) / len(best))
 

@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import estimator
+from .geo import usable_position
 from .parser import parse_occupancy, parse_shelter_list, parse_updated_date
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -60,13 +61,13 @@ def build_dataset(occupancy_html: str, list_html: str, geocache: dict | None = N
         address = None
         if e:
             address = ", ".join(x for x in (e["location"],) if x) or None
-        g = geocache.get(s["ns_code"]) or {}
+        pos = usable_position(geocache.get(s["ns_code"]), s["name"], address)
         rows.append({
             **s,
             "address": address,
             "phone": e["phone"] if e else None,
-            "lat": g.get("lat"), "lon": g.get("lon"),
-            "geo_approx": bool(g.get("lat") is not None),
+            "lat": pos[0] if pos else None, "lon": pos[1] if pos else None,
+            "geo_approx": pos is not None,  # every position is a place-name match, never a surveyed door
         })
     return {
         "meta": {

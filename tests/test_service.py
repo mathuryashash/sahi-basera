@@ -110,6 +110,12 @@ def test_ask_locates_by_shelter_name(monkeypatch):
     monkeypatch.delenv("USE_BEDROCK", raising=False)
     r = agent.ask(DS, "shelter near Stale please", "en")
     assert r["tool_calls"]  # "Stale" matched shelter 004's name, so a point was found
+    r = agent.ask(DS, "shelter near Staal", "en")  # a misspelling maps to the closest shelter-name word
+    assert r["tool_calls"]
+    ds2 = make_ds([make_shelter("1", "Delhi Gate", 10, [5], lat=28.6, lon=77.2),
+                   make_shelter("2", "Kashmere Gate", 10, [5], lat=28.66, lon=77.22)])
+    assert agent.locate_from_text(ds2, "near Kashmire Gate") == (28.66, 77.22)
+    assert agent.locate_from_text(ds2, "somewhere near Gate Kalkaji") is None  # one common word is not enough
 
 
 def test_bedrock_failure_falls_back(monkeypatch):

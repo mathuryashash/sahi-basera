@@ -61,7 +61,9 @@ def test_geocode_cache_and_pacing(tmp_path):
 
 def test_committed_geocode_cache_is_approx_and_in_delhi():
     c = load_cache()
-    for v in c.values():
+    for k, v in c.items():
+        if k == "_queries":
+            continue
         if v["lat"] is not None:
             assert v["approx"] is True and 28.40 <= v["lat"] <= 28.88 and 76.84 <= v["lon"] <= 77.35
 
@@ -79,3 +81,28 @@ def test_toi_quotes_exist_and_check_runs():
     assert out["scored_count"] == 8 and out["not_scored"] == ["yamuna_bazar"]
     saved = json.loads((toi_check.ROOT / "results" / "toi_check.json").read_text("utf-8"))
     assert saved["peak_within_25pct_of_beds"] == out["peak_within_25pct_of_beds"]  # committed result is current
+
+
+def test_usable_position_rule():
+    from sahibasera.geo import usable_position
+    full = {"lat": 28.6, "lon": 77.2, "query": "Hit Place, Delhi, India", "display_name": "Other"}
+    assert usable_position(full, "Hit Place", None) == (28.6, 77.2)           # full-name hit is kept
+    short = {"lat": 28.6, "lon": 77.2, "query": "GB Pant, Delhi, India", "display_name": "Pant Nagar, Delhi"}
+    assert usable_position(short, "GB Pant Hospital-4 near Gate", None) is None  # short-name hit must start with it
+    ok = {"lat": 28.6, "lon": 77.2, "query": "Kalkaji, Delhi, India", "display_name": "Kalkaji, South Delhi"}
+    assert usable_position(ok, "Community Hall Kalkaji", None) == (28.6, 77.2)
+    assert usable_position({"lat": None, "lon": None}, "x", None) is None
+    assert usable_position(None, "x", None) is None
+
+
+def test_readme_geo_count_matches_data():
+    from sahibasera.build_data import newest
+    from sahibasera.dataset import apply_asof, build_dataset
+    ds = build_dataset(newest("dusib_occupancy_20??-??-??.html").read_text("utf-8", "replace"),
+                       newest("dusib_shelter_list_*.html").read_text("utf-8", "replace"), load_cache())
+    sh = apply_asof(ds)
+    readme = (toi_check.ROOT / "README.md").read_text("utf-8")
+    placed = sum(1 for s in sh if s["lat"] is not None)
+    rep_placed = sum(1 for s in sh if s["lat"] is not None and s["peak_seen"] > 0)
+    rep = sum(1 for s in sh if s["peak_seen"] > 0)
+    assert f"{placed} of 382 shelters could be placed ({rep_placed} of the {rep} that ever report)" in readme
