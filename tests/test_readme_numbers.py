@@ -27,3 +27,16 @@ def test_toi_numbers():
 
 def test_no_em_dashes():
     assert "\u2014" not in README
+
+
+def test_toi_table_matches_generated():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from scripts.readme_table import table
+    block = README.split("<!-- TOI TABLE START -->")[1].split("<!-- TOI TABLE END -->")[0].strip()
+    assert block == table()
+
+
+def test_headline_in_readme_and_place_count():
+    places = json.loads((ROOT / "data" / "delhi_places.json").read_text("utf-8"))["places"]
+    assert f"{len(places)} well-known Delhi places" in README
