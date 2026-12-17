@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f17">
+<title>Sahi Basera</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Sahi Basera</h1>
+    <p class="tag" data-i18n="tagline"></p>
+  </div>
+  <div class="langs" role="group" aria-label="Language">
+    <button id="lang-hi" class="chip" type="button">हिन्दी</button>
+    <button id="lang-en" class="chip" type="button">English</button>
+  </div>
+</header>
+
+<div id="alert" class="alert" hidden role="alert"></div>
+<div id="datamode" class="note" hidden></div>
+
+<main>
+  <section class="card" aria-labelledby="gap-h">
+    <h2 id="gap-h" data-i18n="gapTitle"></h2>
+    <div id="gap"></div>
+    <p class="note" id="gap-note"></p>
+  </section>
+
+  <section class="card controls" aria-labelledby="find-h">
+    <h2 id="find-h" data-i18n="findTitle"></h2>
+    <button id="locate" class="btn primary" type="button" data-i18n="useLocation"></button>
+    <p class="note" id="loc-status"></p>
+    <div class="row">
+      <label class="field">
+        <span data-i18n="people"></span>
+        <input id="people" type="number" min="1" max="200" value="1" inputmode="numeric">
+      </label>
+      <label class="field">
+        <span data-i18n="replay"></span>
+        <select id="date"></select>
+      </label>
+    </div>
+  </section>
+
+  <section aria-labelledby="near-h">
+    <h2 id="near-h" data-i18n="nearTitle"></h2>
+    <div id="cards"></div>
+  </section>
+
+  <section class="card" aria-labelledby="map-h">
+    <h2 id="map-h" data-i18n="mapTitle"></h2>
+    <div id="map" role="application" aria-label="Map"></div>
+    <p class="note" data-i18n="mapHint"></p>
+  </section>
+
+  <section class="card" aria-labelledby="ask-h">
+    <h2 id="ask-h" data-i18n="askTitle"></h2>
+    <form id="ask-form">
+      <textarea id="question" rows="2" data-i18n-ph="askPlaceholder"></textarea>
+      <div class="row">
+        <button class="btn primary" type="submit" data-i18n="askBtn"></button>
+        <button class="btn" id="speak" type="button" hidden data-i18n="listen"></button>
+      </div>
+    </form>
+    <div id="answer" class="answer" aria-live="polite"></div>
+    <audio id="player" hidden></audio>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="disclaimer"></p>
+  <p class="note">Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Shelter data: Delhi Urban Shelter Improvement Board (public). Weather: IMD.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
