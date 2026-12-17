@@ -90,7 +90,9 @@ def main(argv: list[str]) -> None:
     port = int(argv[1]) if len(argv) > 1 else 8000
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"Sahi Basera local server: open localhost:{port} in a browser (127.0.0.1 only)")
-    srv.serve_forever()
+    # Plain HTTP is deliberate here: this is the local dev server, bound to 127.0.0.1 only.
+    # The deployed site is served over HTTPS by CloudFront (see infra/).
+    srv.serve_forever()  # NOSONAR
 
 
 if __name__ == "__main__":
